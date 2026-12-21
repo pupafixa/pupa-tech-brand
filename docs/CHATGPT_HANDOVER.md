@@ -60,8 +60,16 @@ Implemented directly on `main`:
 - Contact route regression test covers the Fetch Metadata rejection.
 
 Still required:
-- Confirm the first GitHub Actions run succeeds; remote commit creation does not execute tests in this environment.
+- GitHub Actions run #1 for commit `334b2db` completed successfully: dependency install, lint, TypeScript, tests, high-severity npm audit and production build all passed.
 - Add hosting-level rate limiting and abuse monitoring before exposing contact submissions publicly. Do not substitute process-local rate limiting for a shared edge/distributed control.
 - Verify response headers against the selected production host and configure HSTS only after HTTPS is enforced.
 - Complete browser, keyboard and assistive-technology QA before tightening CSP.
 - No deployment or contact delivery has been configured.
+
+
+## SEO continuation update
+
+- Added `src/app/robots.ts`: public pages are crawlable and `/api/` is disallowed.
+- Root metadata includes Open Graph site name/locale and a Twitter summary card. Existing informational routes already have page-specific title and description metadata; Privacy and Terms remain `noindex` drafts.
+- No sitemap or canonical URL is published until a verified production domain is supplied. Do not invent a domain.
+- The SEO metadata/robots change requires its own GitHub Actions run before it is considered verified.

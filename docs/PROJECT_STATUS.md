@@ -22,7 +22,7 @@
 - No verified portfolio case studies, clients, testimonials, certifications or achievements are published.
 - The form has lightweight spam checks, not deployment-level rate limiting or abuse monitoring. Host access-log processing and retention are unknown.
 - Privacy and Terms need owner details and Nigerian legal review before publication as final policies.
-- Official logo, approved company history, production domain/host, monitoring, rollback, security headers and operational ownership remain pending.
+- Official logo, approved company history, production domain/host, monitoring, rollback, hosting-specific security controls and operational ownership remain pending.
 - No browser end-to-end suite or formal accessibility audit is configured.
 - Next's configured Webpack build requires network access to fetch Inter through `next/font/google` and prints the existing experimental `useTypeScriptCli` caution.
 
@@ -51,4 +51,13 @@ Executed in this workspace for this implementation:
 - Added Fetch Metadata rejection for requests explicitly marked `Sec-Fetch-Site: cross-site` to the validation-only contact endpoint, with a regression test.
 - HSTS remains a hosting-layer decision until the production HTTPS domain and host are selected. A full nonce-based CSP remains deferred until browser QA confirms Next.js runtime compatibility.
 - Rate limiting and abuse monitoring remain mandatory before public contact-form exposure; no in-memory pseudo-limiter was added because it would not provide reliable enforcement across serverless or multi-instance deployments.
-- These changes are committed to the repository, but the new workflow has not yet completed. Do not mark CI or production readiness as verified until GitHub Actions results and deployment-host behavior have been checked.
+- GitHub Actions run #1 for commit `334b2db` completed successfully: dependency installation, lint, type-check, tests, high-severity dependency audit and production build all passed. This verifies CI only, not production readiness or deployment-host behavior.
+
+
+## SEO continuation update
+
+- Added a Next.js `robots.ts` route that permits public-site crawling and disallows the `/api/` endpoint.
+- Expanded root Open Graph metadata with site name and Nigerian English locale, and added a Twitter summary card.
+- Per-page title/description metadata already exists for the informational routes. Privacy and Terms remain `noindex` drafts.
+- No canonical URL or sitemap is published because the production domain has not been selected or verified. Configure these after the owner confirms the production URL; do not invent a hostname.
+- CI run #1 passed on commit `334b2db`; this SEO update still requires its own CI run.

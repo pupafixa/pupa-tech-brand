@@ -11,7 +11,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pupafixa Technologies | Digital Product Solutions",
     description: "Software engineering and practical product thinking for meaningful business problems.",
+    siteName: "Pupafixa Technologies",
+    locale: "en_NG",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Pupafixa Technologies | Digital Product Solutions",
+    description: "Software engineering and practical product thinking for meaningful business problems.",
   },
 };
 
