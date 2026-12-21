@@ -34,6 +34,14 @@ describe("contact route", () => {
     expect(response.status).toBe(403);
   });
 
+  it("rejects cross-site fetch metadata even when Origin is absent", async () => {
+    const response = await post(JSON.stringify(validSubmission), {
+      Origin: "",
+      "Sec-Fetch-Site": "cross-site",
+    });
+    expect(response.status).toBe(403);
+  });
+
   it("rejects invalid fields and oversized bodies", async () => {
     const invalid = await post(JSON.stringify({ ...validSubmission, email: "bad" }));
     expect(invalid.status).toBe(400);

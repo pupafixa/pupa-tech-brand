@@ -44,6 +44,12 @@ export async function POST(request: Request) {
     return jsonResponse({ message: "Submit the form using the website." }, 415);
   }
 
+  // Fetch Metadata provides a second cross-site request signal when browsers send it.
+  // Origin remains the primary exact-origin check; non-browser clients may omit both.
+  if (request.headers.get("sec-fetch-site")?.toLowerCase() === "cross-site") {
+    return jsonResponse({ message: "This form request could not be verified." }, 403);
+  }
+
   const origin = request.headers.get("origin");
   if (origin) {
     try {

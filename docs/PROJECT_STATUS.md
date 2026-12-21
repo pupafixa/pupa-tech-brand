@@ -42,3 +42,13 @@ Executed in this workspace for this implementation:
 ## Production readiness
 
 **Not production ready.** Contact delivery and storage are intentionally absent. Legal review, product capability details, official brand material, hosting controls, rate limiting, monitoring and operational ownership remain unresolved.
+
+
+## Security and CI update
+
+- Added a GitHub Actions quality workflow for pushes to `main`, pull requests and manual dispatch. It runs locked installation, lint, TypeScript, unit tests, high-severity dependency audit and production build on Node.js 22.
+- Added baseline response headers: MIME-sniffing protection, frame denial, strict-origin referrer policy, restrictive permissions policy, cross-domain policy denial, and a limited CSP for framing, base URI and plugin content.
+- Added Fetch Metadata rejection for requests explicitly marked `Sec-Fetch-Site: cross-site` to the validation-only contact endpoint, with a regression test.
+- HSTS remains a hosting-layer decision until the production HTTPS domain and host are selected. A full nonce-based CSP remains deferred until browser QA confirms Next.js runtime compatibility.
+- Rate limiting and abuse monitoring remain mandatory before public contact-form exposure; no in-memory pseudo-limiter was added because it would not provide reliable enforcement across serverless or multi-instance deployments.
+- These changes are committed to the repository, but the new workflow has not yet completed. Do not mark CI or production readiness as verified until GitHub Actions results and deployment-host behavior have been checked.

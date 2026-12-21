@@ -47,3 +47,21 @@ Cream `#fcfaf7`, emerald-black `#01160d`, blue `#2563EB`, Ibom green `#008751`, 
 The latest actual check results for this implementation are recorded in `docs/PROJECT_STATUS.md` after final verification. Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`; build uses `next build --webpack`, may need network for `next/font/google` and may print the existing experimental `useTypeScriptCli` caution. Run `npm audit`, `git diff --check`, inspect full diff and check for secrets and ignored environment files. Never report checks as passing unless they ran successfully.
 
 Next priorities: configure and verify an approved contact destination/service or keep current validation-only behavior; complete legal owner review and missing policy facts; confirm product capability details; choose hosting and deployment safeguards; add browser and accessibility checks; replace the placeholder only after the official asset is supplied. Do not deploy without explicit approval.
+
+
+## Security/CI continuation update
+
+Latest baseline before security/CI changes: `8c5844e4aa2c10b157ca9df32a169db714afb65b`.
+
+Implemented directly on `main`:
+- `.github/workflows/ci.yml` runs lint, typecheck, Vitest, `npm audit --audit-level=high`, and production build on pushes, pull requests, and manual dispatch using Node.js 22.
+- `next.config.ts` adds baseline security response headers and a deliberately limited CSP. HSTS is deferred until HTTPS hosting is confirmed; a nonce-based full CSP requires browser QA.
+- Contact route rejects Fetch Metadata requests explicitly marked cross-site. Existing exact Origin validation, body bound, validation and no-delivery behavior remain.
+- Contact route regression test covers the Fetch Metadata rejection.
+
+Still required:
+- Confirm the first GitHub Actions run succeeds; remote commit creation does not execute tests in this environment.
+- Add hosting-level rate limiting and abuse monitoring before exposing contact submissions publicly. Do not substitute process-local rate limiting for a shared edge/distributed control.
+- Verify response headers against the selected production host and configure HSTS only after HTTPS is enforced.
+- Complete browser, keyboard and assistive-technology QA before tightening CSP.
+- No deployment or contact delivery has been configured.
