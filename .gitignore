@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Build output
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Local environment files
+.env*
+!.env.example
+
+# Local tooling
+.vercel/
+.DS_Store
+Thumbs.db
+npm-debug.log*

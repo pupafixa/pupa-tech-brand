@@ -1,2 +1,44 @@
-# pupa-tech-brand
-Official corporate website and digital platform for Pupafixa Technologies
+# Pupafixa Technologies
+
+Corporate website and product directory for Pupafixa Technologies. The current repository contains the technical foundation and a clearly identified preview page. It is not a finished or production-ready corporate platform; the official logo and approved company materials are not yet in the repository.
+
+## Stack
+
+- Next.js App Router and React
+- TypeScript in strict mode
+- Tailwind CSS 4
+- Motion for React (reserved for purposeful client-side interactions)
+- Vitest for unit tests
+
+## Local setup
+
+Requires Node.js 20.9 or newer and npm. Use the checked-in lockfile for reproducible installs.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000` for the local preview.
+
+## Environment configuration
+
+There are currently no integrations or required environment variables. `.env.example` contains no credentials. Copy it only if local configuration becomes necessary, and never commit a populated environment file. Document each new variable in `.env.example` with a placeholder and in the relevant operational documentation.
+
+## Commands
+
+```sh
+npm run dev       # local development
+npm run lint      # ESLint
+npm run typecheck # TypeScript validation
+npm test          # unit tests
+npm run build     # production build
+```
+
+## Architecture and security
+
+See [docs/architecture.md](docs/architecture.md) for current boundaries and data flow, and [docs/implementation-roadmap.md](docs/implementation-roadmap.md) for project phases and blockers. The current page is static: it does not collect or persist user data, authenticate users, or call external services. Independent Pupafixa products must retain separate application, identity, data, and deployment boundaries.
+
+## Deployment
+
+No production host, domain, monitoring, or deployment pipeline has been configured. See the roadmap before selecting a provider or preparing production deployment. Do not treat a successful local build as a production readiness check.

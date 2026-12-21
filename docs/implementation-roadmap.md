@@ -1,0 +1,56 @@
+# Implementation roadmap
+
+## Phase 1 — Repository assessment (complete)
+
+- Confirmed the repository is `pupafixa/pupa-tech-brand`, checked out on `main`.
+- Working tree was clean; the only commit was `db4e148` (`Initial commit`).
+- Found only a short README: no framework, dependencies, source code, tests, brand assets, or deployment configuration.
+- Runtime available: Node.js 24.22.2 and npm 11.19.1.
+- No remotes beyond `origin` (`https://github.com/pupafixa/pupa-tech-brand`).
+- Blockers for final public-facing site: official logo; approved product destinations and visuals; verified portfolio material; company contact details; approved privacy/legal inputs.
+
+## Phase 2 — Secure foundation (foundation implemented)
+
+- Establish Next.js App Router, strict TypeScript, Tailwind CSS, and minimal quality tooling.
+- Added a static preview page, project scripts, strict TypeScript configuration, Tailwind integration, reduced-motion and focus defaults, environment example, and lint/test tooling.
+- Verified the current foundation with lint, typecheck, one unit test, and a production build.
+- Keep the first page as a foundation preview until approved brand assets and content are available.
+- No database, authentication, contact submission, analytics, or paid integrations are justified yet.
+- Define validation and server-side handling when a real business workflow is approved.
+
+The production build uses webpack because Turbopack attempted a local port bind that the execution sandbox denied. Next's CLI based TypeScript config reader also failed to parse valid compiler output, so the build uses Next's TypeScript API reader (`experimental.useTypeScriptCli: false`). Revisit these choices when the deployment build environment is established.
+
+## Phase 3 — Brand and user experience
+
+- Integrate the supplied official logo without modifying it.
+- Establish reusable tokens, typography, responsive navigation, accessibility patterns, and reduced-motion behavior.
+- Requires logo assets; light/dark variants are useful if available.
+
+## Phase 4 — Corporate pages
+
+- Implement Home, About, Services, Products, Portfolio, Engineering, AI & Automation, Security, Insights, Contact, and policy pages.
+- Publish only verified company claims. Distinguish product concepts and development status clearly.
+
+## Phase 5 — Business functionality
+
+- Decide whether a server-side contact endpoint and delivery integration are needed after approved contact details and service choice are available.
+- Keep product applications independently deployed and data-isolated.
+- Avoid an admin dashboard unless actual content operations require one.
+
+## Phase 6 — Quality and security
+
+- Add unit, component, and end-to-end coverage for implemented user journeys.
+- Run type, lint, tests, production build, dependency review, accessibility, and security checks.
+- Resolve critical and high severity findings before release consideration.
+
+## Phase 7 — Production readiness
+
+- Select hosting only after requirements and ownership are confirmed.
+- Document environment variables, monitoring, rollback, and any real backup/recovery arrangements.
+- Do not claim production readiness until relevant controls are configured and verified.
+
+## Phase 8 — Deployment and handover
+
+- Prepare and verify deployment configuration.
+- Deployment, production infrastructure changes, and public claims require the appropriate approval.
+- Handover records actual test, commit, and deployment evidence.
