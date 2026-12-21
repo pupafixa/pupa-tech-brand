@@ -1,5 +1,6 @@
 import { BrandMark } from "@/components/brand-mark";
 import { site } from "@/lib/site";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
@@ -7,11 +8,14 @@ export function SiteFooter() {
       <div className="site-footer__main">
         <BrandMark />
         <p>{site.positioning}</p>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <Link href="/">Home <span aria-hidden="true">↑</span></Link>
       </div>
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>Independent products. Shared purpose.</span>
+        <nav aria-label="Legal information" className="site-footer__legal">
+          <Link href="/privacy">Privacy (draft)</Link>
+          <Link href="/terms">Terms (draft)</Link>
+        </nav>
       </div>
     </footer>
   );

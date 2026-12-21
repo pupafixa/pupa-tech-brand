@@ -26,16 +26,15 @@ The production build uses webpack because Turbopack attempted a local port bind 
 - Centralized the temporary wordmark in `src/components/brand-mark.tsx`. It is clearly marked as a placeholder, not the official logo.
 - Replace the temporary mark when the official logo is supplied; keep that change within the brand component.
 
-## Phase 4 — Corporate pages (homepage foundation implemented)
+## Phase 4 — Corporate pages (page set implemented; approvals pending)
 
-- Implemented homepage sections for About, Services, Products, Portfolio, Engineering, and a contact-information placeholder.
-- Product status and public details remain unconfirmed; case studies, contact details, AI & Automation, Security, Insights, and policy pages still need verified material and implementation.
-- Implement Home, About, Services, Products, Portfolio, Engineering, AI & Automation, Security, Insights, Contact, and policy pages.
+- Implemented Home, About, Services, Products, Portfolio, Engineering, AI and Automation, Security and Reliability, Insights, Contact, Privacy, and Terms routes.
+- Product status and public details remain unconfirmed; case studies and contact details still need verified material. Privacy and Terms are no-index drafts pending legal owner and jurisdiction review.
 - Publish only verified company claims. Distinguish product concepts and development status clearly.
 
 ## Phase 5 — Business functionality
 
-- Decide whether a server-side contact endpoint and delivery integration are needed after approved contact details and service choice are available.
+- Contact submission and delivery remain disabled until an approved destination and handling method are provided. Add server-side validation and delivery only after those inputs are confirmed.
 - Keep product applications independently deployed and data-isolated.
 - Avoid an admin dashboard unless actual content operations require one.
 

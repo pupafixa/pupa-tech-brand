@@ -1,6 +1,7 @@
 import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { MotionLink } from "@/components/motion-link";
 import { products, services, site } from "@/lib/site";
 
 export default function HomePage() {
@@ -15,8 +16,8 @@ export default function HomePage() {
             <h1 id="hero-title">Make the hard<br /><span>things work.</span></h1>
             <p className="hero__intro">We bring software engineering and practical product thinking to the work that matters to your business.</p>
             <div className="hero__actions">
-              <a className="button button--dark" href="#services">Explore what we do <span aria-hidden="true">↘</span></a>
-              <a className="text-link" href="#products">Meet our products <span aria-hidden="true">→</span></a>
+              <MotionLink className="button button--dark" href="/services">Explore what we do <span aria-hidden="true">↘</span></MotionLink>
+              <MotionLink className="text-link" href="/products">Meet our products <span aria-hidden="true">→</span></MotionLink>
             </div>
             <p className="hero__note"><span aria-hidden="true" />Independent thinking. Useful technology. Progress you can build on.</p>
           </div>

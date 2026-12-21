@@ -1,13 +1,13 @@
 # Pupafixa Technologies
 
-Corporate website and product directory for Pupafixa Technologies. The homepage introduces the company, services, product directory and engineering approach. Product release details, case studies, contact information and some approved company materials are still being confirmed, so the site labels those areas clearly instead of making unsupported claims.
+Corporate website and product directory for Pupafixa Technologies. The site has pages for About, Services, Products, Portfolio, Engineering, AI and Automation, Security and Reliability, Insights, Contact, Privacy and Terms. Product release details, case studies, contact delivery and approved legal details remain pending; the site labels these areas clearly instead of making unsupported claims.
 
 ## Stack
 
 - Next.js App Router and React
 - TypeScript in strict mode
 - Tailwind CSS 4
-- Motion for React (reserved for purposeful client-side interactions)
+- Motion for React for reduced-motion-aware primary-link feedback
 - Vitest for unit tests
 - Inter typography and a centralized temporary brand mark, ready to replace with the official logo
 
@@ -21,6 +21,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000` for the local corporate site.
+
+The Privacy and Terms pages are no-index drafts pending company and jurisdiction review. Contact submissions are not enabled until a verified delivery destination is configured.
 
 ## Environment configuration
 
