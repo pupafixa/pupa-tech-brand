@@ -4,12 +4,12 @@ import { products } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Products | Pupafixa Technologies",
-  description: "Directory of Pupafixa Technologies products with clearly stated release status.",
+  description: "Directory of Pupafixa Technologies products with confirmed development-stage labels.",
 };
 
 export default function ProductsPage() {
   return (
-    <PageShell eyebrow="Product directory" title="Independent products. Shared purpose." description="This directory names the products associated with Pupafixa Technologies. Public product capabilities and release stages are pending confirmation.">
+    <PageShell eyebrow="Product directory" title="Independent products. Shared purpose." description="These products are in development or planned. Specific public capabilities and release dates have not been confirmed.">
       <div className="page-wrap product-directory">
         {products.map((product, index) => (
           <article className="directory-product" key={product.name}>

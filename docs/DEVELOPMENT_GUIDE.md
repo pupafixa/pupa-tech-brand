@@ -41,12 +41,13 @@ npm test
 npm run build
 ```
 
-Vitest currently covers company identity, product names/unconfirmed statuses, and service outcome data. The production script explicitly invokes `next build --webpack`. Next may print the existing experimental `useTypeScriptCli` caution.
+Vitest covers company identity, owner-confirmed product stages, service outcomes, contact input validation, and contact API behavior. The contact route accepts bounded JSON, validates fields, and discards valid submissions because no delivery service is configured. Its honeypot and timing checks are basic filters; configure platform-level rate limiting and abuse monitoring before public release. The production script explicitly invokes `next build --webpack`. Next may print the existing experimental `useTypeScriptCli` caution.
 
 ## Production and deployment
 
 - No hosting target, production domain, deployment pipeline, monitoring or rollback plan is configured.
 - Do not deploy until an owner and target are approved and deployment-specific headers, environment handling, monitoring and rollback have been verified.
-- Privacy and Terms are drafts and `noindex`; do not publish them as approved policies until reviewed.
-- Do not enable a contact form without an approved delivery destination. If implemented, validate on the server, bound input size, handle errors safely, and use abuse controls and secret-backed delivery configuration appropriate to the host. Do not claim delivery until verified.
+- Privacy and Terms are Nigerian-oriented drafts and `noindex`; confirm legal identity, contact details, processing practices and obtain professional legal review before treating them as final policies.
+- The contact form currently validates only. It does not deliver or store messages. Do not claim delivery. A future provider requires an approved destination, server-only secret configuration, safe failure handling, platform abuse controls and end-to-end verification. Update privacy notices before enabling that flow.
+- Pupafixa Technologies is not registered with Nigeria's CAC. Do not add registration claims or identifiers unless they become verified.
 - Product applications must remain independently deployed and data-isolated.

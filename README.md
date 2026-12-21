@@ -40,7 +40,7 @@ npm run build     # production build
 
 ## Architecture and security
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md), [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), and [docs/CHATGPT_HANDOVER.md](docs/CHATGPT_HANDOVER.md), along with the [implementation roadmap](docs/implementation-roadmap.md). The site is static and has no form/API data flow, analytics or runtime application service. Independent Pupafixa products must retain separate application, identity, data, and deployment boundaries.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md), [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), and [docs/CHATGPT_HANDOVER.md](docs/CHATGPT_HANDOVER.md), along with the [implementation roadmap](docs/implementation-roadmap.md). Corporate pages are informational; the contact API validates and discards submissions, with no delivery or storage configured. Independent Pupafixa products must retain separate application, identity, data, and deployment boundaries.
 
 ## Deployment
 

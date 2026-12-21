@@ -1,59 +1,44 @@
 # Project status
 
-**Status:** verified multi-page informational website foundation; not production ready.
+**Status:** verified multi-page corporate website implementation; not production ready.
 
 **Repository:** [`pupafixa/pupa-tech-brand`](https://github.com/pupafixa/pupa-tech-brand)
 **Branch:** `main`
-**Implementation baseline at handover-document authoring:** `28d17d8cead5562d2d5df7cfc5e4885b5b7b547c` (`feat: add Pupafixa corporate site pages`). The documentation commit that contains this file follows that baseline. Read `git rev-parse HEAD` for the current exact commit.
+**Baseline before this work:** `d8a9d08ee58344a54101c1d18c568095ec9d5450`; use `git rev-parse HEAD` for the current commit.
 
 ## Completed
 
-- Next.js App Router application with static routes for Home, About, Services, Products, Portfolio, Engineering, AI and Automation, Security and Reliability, Insights, Contact, Privacy, and Terms.
-- Responsive desktop/mobile navigation with functional internal routes.
-- Brand tokens for cream `#fcfaf7`, emerald-black `#01160d`, blue `#2563EB`, Ibom green `#008751`, and gold `#fcd34d`.
-- Inter font via `next/font/google`; Next bundles the font into the build output.
-- Centralized temporary wordmark in `src/components/brand-mark.tsx`; visibly marked temporary and ready for replacement by the official logo.
-- Reduced-motion-aware Motion feedback on the homepage's primary links.
-- Product directory entries for Pupafixa Invoice Studio, ChopFlow, and PupafixaCare. All show **Status unconfirmed** because no verified status or feature details were supplied.
-- Security page describes the current site boundary and calls out deployment controls that remain pending.
-- Privacy and Terms drafts are clearly labeled and set `noindex`.
-- No database, authentication, analytics, form backend, external runtime integration, or new npm dependency was added.
+- App Router pages for Home, About, Services, Products, Portfolio, Engineering, AI and Automation, Security and Reliability, Insights, Contact, Privacy, and Terms.
+- Responsive navigation, shared page and content components, brand tokens, Inter typography, temporary replaceable wordmark, and reduced-motion-aware Motion links.
+- Pupafixa Invoice Studio and ChopFlow are labeled **In development**; PupafixaCare is **Planned / in development**. Product capabilities and release dates remain unconfirmed.
+- About and legal drafts state that Pupafixa Technologies is not registered with Nigeria's CAC. No registration number or address is claimed.
+- Accessible contact form with field constraints, server-side validation, request-size bound, same-origin check when Origin is supplied, honeypot and minimum-time filtering. Valid submissions are discarded because no delivery service is configured; the UI says messages are not sent or stored.
+- Nigeria-oriented Privacy and Terms drafts cite the Nigeria Data Protection Act 2023, are marked for professional legal review and remain `noindex`. Legal identity, contact and operational details requiring confirmation are explicitly flagged.
+- No database, authentication, analytics, delivery integration or new npm dependency.
 
-## Incomplete
+## Incomplete and limitations
 
-- Product stage, capabilities, product destinations, and launch status need owner verification.
-- Portfolio has no case studies because none were supplied and verified.
-- Contact page is informational. No form is enabled because no verified destination or delivery process exists. Do not claim message delivery.
-- Privacy and Terms require company/legal-owner review, legal entity details, and jurisdiction before publication.
-- Official logo and approved company history/materials remain pending.
-- Deployment host/domain, monitoring, operations, rollback, and production security headers are not configured.
-- No automated browser/end-to-end or formal accessibility audit is configured.
+- Product features, destinations, detailed milestones and launch dates need owner confirmation.
+- No verified portfolio case studies, clients, testimonials, certifications or achievements are published.
+- The form has lightweight spam checks, not deployment-level rate limiting or abuse monitoring. Host access-log processing and retention are unknown.
+- Privacy and Terms need owner details and Nigerian legal review before publication as final policies.
+- Official logo, approved company history, production domain/host, monitoring, rollback, security headers and operational ownership remain pending.
+- No browser end-to-end suite or formal accessibility audit is configured.
+- Next's configured Webpack build requires network access to fetch Inter through `next/font/google` and prints the existing experimental `useTypeScriptCli` caution.
 
-## Known limitations and warnings
+## Verification
 
-- `npm run build` uses `next build --webpack` and requires network access to fetch Inter at build time.
-- Next prints its existing experimental `useTypeScriptCli` caution from `next.config.ts`; the current Webpack build succeeds.
-- Product status remains unknown; “Status unconfirmed” is deliberate and must not be replaced with assumptions.
-- Contact input collection and server-side validation are not implemented while delivery is unconfigured.
-- No verified client, testimonial, certification, achievement, or case-study claim is published.
-
-## Verification at handover
-
-Verified in this workspace after adding the handover documents:
+Executed in this workspace for this implementation:
 
 - `npm run lint` — passed.
-- `npm run typecheck` — passed.
-- `npm test` — passed, 1 file and 3 tests.
-- `npm run build` — passed; 13 static routes generated. The build printed the configured experimental `useTypeScriptCli` caution and completed.
-- `npm ls --depth=0` — passed; direct dependencies installed.
-- `npm audit --json` — 0 vulnerabilities reported across 505 dependency entries.
-- `git diff --check` — passed.
-- Internal route link check — passed across 20 TSX files.
-- Environment-ignore check — `.env.example` is exempted; `.env`, `.env.local`, `.env.production`, and `.env.production.local` are ignored.
-- Credential-pattern scan of project source/docs — no matches.
-
-The security audit did not report known dependency vulnerabilities. No production service, browser-level test, or formal WCAG audit was performed.
+- `npm run typecheck` — passed after build. An initial concurrent invocation failed because the build was replacing generated `.next/types`; standalone rerun passed.
+- `npm test` — passed: 3 test files, 9 tests.
+- `npm run build` — passed with Webpack; 14 application routes, including dynamic `POST /api/contact`. Next printed the existing experimental `useTypeScriptCli` caution.
+- `npm audit --json` — passed: 0 vulnerabilities across 505 dependency entries.
+- `.env.local`, `.env.production`, and `.env.production.local` are ignored. `.env.example` remains permitted by the project's `.gitignore` exception.
+- Secret-pattern search found no credential values. Matches were documentation/UI references to words such as “secret” or “password”.
+- `git diff --check` — passed after correcting trailing whitespace.
 
 ## Production readiness
 
-**Not production ready.** Build success only verifies a local static build. Product information, contact delivery, legal review, official brand material, hosting, monitoring, deployment controls, and operational ownership remain unresolved.
+**Not production ready.** Contact delivery and storage are intentionally absent. Legal review, product capability details, official brand material, hosting controls, rate limiting, monitoring and operational ownership remain unresolved.

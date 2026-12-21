@@ -2,6 +2,7 @@ export const site = {
   name: "Pupafixa Technologies",
   descriptor: "Digital Product Solutions",
   positioning: "Service-as-Software — building outcomes, not just tools.",
+  registrationNotice: "Pupafixa Technologies is not currently registered with Nigeria's Corporate Affairs Commission (CAC).",
 } as const;
 
 export const services = [
@@ -28,20 +29,20 @@ export const services = [
 export const products = [
   {
     name: "Pupafixa Invoice Studio",
-    category: "Product information pending",
-    description: "Public product details are being confirmed.",
-    status: "Status unconfirmed",
+    category: "Product in development",
+    description: "In development. Public capability and release details have not been confirmed.",
+    status: "In development",
   },
   {
     name: "ChopFlow",
-    category: "Product information pending",
-    description: "Public product details are being confirmed.",
-    status: "Status unconfirmed",
+    category: "Product in development",
+    description: "In development. Public capability and release details have not been confirmed.",
+    status: "In development",
   },
   {
     name: "PupafixaCare",
-    category: "Product information pending",
-    description: "Public product details are being confirmed.",
-    status: "Status unconfirmed",
+    category: "Planned / in development",
+    description: "Planned and in development. Public capability and release details have not been confirmed.",
+    status: "Planned / in development",
   },
 ] as const;

@@ -25,6 +25,7 @@ export default function AboutPage() {
         <p className="eyebrow"><span aria-hidden="true" />Our point of view</p>
         <h2>Build outcomes,<br />not just tools.</h2>
       </section>
+      <p className="page-note page-wrap">{site.registrationNotice}</p>
     </PageShell>
   );
 }

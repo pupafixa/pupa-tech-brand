@@ -1,84 +1,49 @@
 # ChatGPT continuation handover
 
-This brief describes the repository inspected during this handover. Continue from this project; do not recreate the app or replace valid work with a generic template.
+Continue from this repository and preserve its Git history and existing implementation. Do not recreate the site from a template.
 
 ## Repository and Git
 
 - Repository: `pupafixa/pupa-tech-brand`
 - GitHub: https://github.com/pupafixa/pupa-tech-brand
-- Branch: `main`
-- Remote: `origin` → `https://github.com/pupafixa/pupa-tech-brand`
-- Implementation commits present locally at handover start: `e6cc23d975e631922dcb4d18f1169f1cdce8611e` (`feat: build Pupafixa corporate homepage`) and `28d17d8cead5562d2d5df7cfc5e4885b5b7b547c` (`feat: add Pupafixa corporate site pages`).
-- The live `origin/main` ref was read directly and was `879ceeb36ec639600459cf173cb16ad03294b5a3` before this handover's commits. This turn is committing project docs and pushing `main` after verification. Check live state with `git ls-remote origin refs/heads/main`.
-- This file is committed after the implementation hashes above, so those are the handover baseline, not the eventual latest commit. Use `git status --short --branch`, `git log -5 --oneline --decorate`, and `git rev-parse HEAD` for the latest local commit. Do not rely on a fixed hash in this narrative.
-- The user authorized a normal push after verification in this turn. Do not force-push, amend, rebase, reset, clean, or create a branch. Confirm the push and remote head before claiming synchronization.
+- Branch: `main`; remote `origin` is `https://github.com/pupafixa/pupa-tech-brand`.
+- Baseline before this implementation: `d8a9d08ee58344a54101c1d18c568095ec9d5450`. Read `git status --short --branch`, `git log -5 --oneline --decorate`, `git rev-parse HEAD`, and `git ls-remote origin refs/heads/main` to establish current state. Do not rely on this document for the eventual newest hash.
+- This work is to be committed and pushed only after tests, diff and security review pass. Never force-push or rewrite history. Report actual push state.
 
-## Project status
+## Stack and structure
 
-This is a multi-page static corporate site foundation, not a production deployment. Official logo, product stages/details, case studies, contact destination, legal jurisdiction/approval, domain and hosting were not supplied. Do not infer or invent these facts.
+- Node `>=20.9.0`; package lock is authoritative; use `npm ci` for clean installs.
+- Next.js 16.5.3 App Router, React 19.3.1, TypeScript 5.9.3 strict mode, Tailwind CSS 4.3.5, Motion 15.0.3, ESLint 9.39.5, Vitest 5.1.2.
+- `src/app/*/page.tsx` contains home and corporate route pages. `src/app/api/contact/route.ts` is the validation-only contact POST endpoint.
+- `src/components/` holds the responsive shell, header/footer, temporary wordmark, content primitives, Motion link, and contact form.
+- `src/lib/site.ts` is centralized site/product content. `src/lib/contact-validation.ts` is shared server-side input validation.
+- `src/app/globals.css` defines design tokens and responsive/accessibility styles.
+- `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_GUIDE.md`, and `docs/PROJECT_STATUS.md` are canonical accompanying references.
 
-## Technology and configuration
+## Implemented pages and behavior
 
-- Node `v24.22.2`, npm `11.19.1` at verification.
-- Next.js 16.5.3 App Router, React 19.3.1, TypeScript 5.9.3 strict mode.
-- Tailwind CSS 4.3.5 via PostCSS; Motion 15.0.3; ESLint 9.39.5 with Next config; Vitest 5.1.2.
-- `package-lock.json` is committed. Use `npm ci`. `npm run build` calls `next build --webpack` and needs network access to fetch Inter through `next/font/google` at build time.
-- No runtime environment variables are required. `.env.example` contains comments only. `.env*` is ignored except `.env.example`.
-- `next.config.ts` disables `poweredByHeader` and retains `experimental.useTypeScriptCli: false` due the earlier Next TypeScript config-reader issue. Builds print an experimental-option caution but succeed.
+Routes: `/`, `/about`, `/services`, `/products`, `/portfolio`, `/engineering`, `/ai-automation`, `/security`, `/insights`, `/contact`, `/privacy`, `/terms`.
 
-## Implemented routes and behavior
+- Responsive desktop/mobile navigation and functional internal links; no invented case studies or editorial claims.
+- Pupafixa Invoice Studio and ChopFlow are **In development**. PupafixaCare is **Planned / in development**. Features, capabilities and release dates remain unconfirmed; do not embellish.
+- The About page states Pupafixa Technologies is not registered with Nigeria's CAC. Never describe it as registered or invent a registration number/address.
+- The official logo is deferred. `src/components/brand-mark.tsx` centralizes the temporary wordmark and geometric symbol; do not represent it as official.
+- Contact form includes accessible client and server validation, loading/result/error states, bounded JSON requests, optional Origin same-origin check, honeypot and timing filter. It returns validation-only status and discards data. It does not deliver, store or log fields through application code. Hosting logs are provider-dependent. No email/webhook or credentials exist.
+- Privacy and Terms are Nigeria-oriented drafts, refer to the Nigeria Data Protection Act 2023, explicitly flag missing legal/operator details and require professional review. They remain `noindex`; do not call them legally approved or claim compliance.
 
-- `/`: homepage with About, Services/outcomes, Products, Portfolio, Engineering and Contact status sections.
-- `/about`, `/services`, `/products`, `/portfolio`, `/engineering`, `/ai-automation`, `/security`, `/insights`, `/contact`, `/privacy`, `/terms`.
-- Shared responsive header/footer, page shell, section heading, content card, replaceable brand component and Motion link.
-- Navigation and homepage primary calls to action route between the pages. Privacy and Terms are visibly marked drafts and use `noindex`.
-- Contact is informational. There is no form, submission API or delivery integration.
-- Products are Pupafixa Invoice Studio, ChopFlow and PupafixaCare. All show `Status unconfirmed`; no verified feature descriptions or product destinations are known.
+## Design
 
-## Brand decisions
+Cream `#fcfaf7`, emerald-black `#01160d`, blue `#2563EB`, Ibom green `#008751`, gold `#fcd34d`, Inter. Reduced-motion preferences are respected by the small Motion interaction and CSS. Keep the existing component architecture and product independence.
 
-- Cream `#fcfaf7`, emerald-black `#01160d`, blue `#2563EB`, Ibom green `#008751`, gold `#fcd34d`, Inter typography.
-- `--ibom-green-text` is a darker accessible text shade; the approved Ibom green remains available for graphics.
-- `src/components/brand-mark.tsx` is the one replacement point for the temporary wordmark. It displays the company name and labels its geometric symbol “Temporary brand mark.” Do not present it as official.
-- Desktop and mobile layouts share tokens in `src/app/globals.css`. Mobile menu and desktop “More” menu use native disclosure elements.
-- `MotionLink` adds small hover/tap feedback only when reduced motion is not requested; global CSS also reduces transitions and smooth scrolling.
+## Security and operational boundaries
 
-## Key files
+- Contact endpoint caps body at 12,000 bytes, validates fields, uses `Cache-Control: no-store`, and returns no delivery promise. Honeypot/timing checks are basic, not rate limiting. Add deployment-level rate limiting and abuse monitoring before a public form is abused; update legal notice before any delivery/storage is configured.
+- No DB, account/authentication system, analytics, integration, environment secret, or product backend is added. `.env.example` is comments only; `.env*` is ignored except the example.
+- Products must retain separate application, identity, data, credentials and deployment boundaries.
+- Privacy/Terms need legal-owner confirmation and counsel. Hosting/domain, production headers, monitoring, incident handling and rollback are not configured. Website is not production ready.
 
-- `src/app/layout.tsx`: Inter, root metadata, document shell.
-- `src/app/page.tsx`: homepage composition.
-- `src/app/*/page.tsx`: corporate routes and route metadata.
-- `src/app/globals.css`: tokens, typography, responsive layout, focus and reduced-motion rules.
-- `src/components/site-header.tsx`, `site-footer.tsx`, `brand-mark.tsx`: shared navigation and identity.
-- `src/components/page-shell.tsx`, `content-card.tsx`, `section-heading.tsx`, `motion-link.tsx`: reusable structure and presentation.
-- `src/lib/site.ts`: shared company/service/product content; keep unknown product status conservative.
-- `src/lib/site.test.ts`: Vitest tests for site identity, product names/status and service outcome data.
-- `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `vitest.config.mts`, `postcss.config.mjs`: framework and quality configuration.
-- `docs/PROJECT_STATUS.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_GUIDE.md`: current state, architecture and development workflow.
+## Verification and continuation
 
-## Security and architecture
+The latest actual check results for this implementation are recorded in `docs/PROJECT_STATUS.md` after final verification. Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`; build uses `next build --webpack`, may need network for `next/font/google` and may print the existing experimental `useTypeScriptCli` caution. Run `npm audit`, `git diff --check`, inspect full diff and check for secrets and ignored environment files. Never report checks as passing unless they ran successfully.
 
-- The corporate site has no database, login, application API, analytics, contact submission or product data access.
-- Independent products retain separate application, identity, data, credentials and deployment boundaries. Do not proxy product operations through this site.
-- `poweredByHeader` is off; no credentials or privileged operations were found.
-- `.gitignore` behavior was checked. Secret-pattern scan of source/docs found no matches. `npm audit --json` reported zero vulnerabilities across 505 dependency entries.
-- Privacy/Terms are draft text, not legal approval. The hosting provider may process logs; provider and retention details are unknown.
-- No CSP/security headers beyond current config, monitoring, host controls, incident response, backups or rollback have been selected. Do not imply production readiness.
-
-## Verification
-
-On the completed implementation and handover docs, lint and TypeScript passed, tests passed (1 file/3 tests), and the production build passed (13 static routes). `npm ls --depth=0` passed, the audit reported zero vulnerabilities, whitespace review passed, and a route-link scan found no missing internal route. See `PROJECT_STATUS.md` for the detailed record.
-
-## Remaining work and next priorities
-
-1. Verify development status, capabilities and approved destinations for each product; update centralized data and tests only from confirmed information.
-2. Obtain a public contact address or approved delivery service. Then implement an accessible form with server-side validation, bounded fields and secure delivery; test success/error paths. Until then do not fake success or collect messages.
-3. Obtain legal entity, jurisdiction and owner-approved policy terms. Review Privacy and Terms and remove `noindex` only after approval.
-4. Insert the official logo by replacing the centralized brand implementation only.
-5. Add approved company history, portfolio and insight material; never fabricate clients, outcomes, certifications, testimonials or achievements.
-6. Add browser-level navigation/form tests and a real accessibility audit when tooling is available.
-7. Select an owned deployment target, verify headers/monitoring/rollback, then assess production readiness. Do not deploy without explicit approval.
-
-## Instructions for continuing
-
-Start with Git status/log, inspect the relevant current route/components, and preserve user changes. Continue on `main`, make focused edits, run lint/typecheck/tests/build, review the full diff and secrets, and use meaningful Conventional Commits. Do not restart the project or claim pending functionality is implemented.
+Next priorities: configure and verify an approved contact destination/service or keep current validation-only behavior; complete legal owner review and missing policy facts; confirm product capability details; choose hosting and deployment safeguards; add browser and accessibility checks; replace the placeholder only after the official asset is supplied. Do not deploy without explicit approval.

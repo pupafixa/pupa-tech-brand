@@ -7,13 +7,13 @@ describe("site identity configuration", () => {
     expect(site.descriptor).toBe("Digital Product Solutions");
   });
 
-  it("lists all requested products without asserting an unverified release state", () => {
-    expect(products.map((product) => product.name)).toEqual([
-      "Pupafixa Invoice Studio",
-      "ChopFlow",
-      "PupafixaCare",
+  it("shows the confirmed product development stages without inventing capabilities", () => {
+    expect(products.map(({ name, status }) => [name, status])).toEqual([
+      ["Pupafixa Invoice Studio", "In development"],
+      ["ChopFlow", "In development"],
+      ["PupafixaCare", "Planned / in development"],
     ]);
-    expect(products.every((product) => product.status === "Status unconfirmed")).toBe(true);
+    expect(products.every((product) => product.description.includes("capability and release details have not been confirmed"))).toBe(true);
   });
 
   it("describes service outcomes without requiring product integrations", () => {
