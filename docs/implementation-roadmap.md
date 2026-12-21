@@ -55,3 +55,8 @@ The production build uses webpack because Turbopack attempted a local port bind 
 - Prepare and verify deployment configuration.
 - Deployment, production infrastructure changes, and public claims require the appropriate approval.
 - Handover records actual test, commit, and deployment evidence.
+
+## Current handover status
+
+- `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `DEVELOPMENT_GUIDE.md`, and `CHATGPT_HANDOVER.md` capture the current implementation and known blockers.
+- The latest implementation is on local `main`; synchronize only after the complete verification and review described in the handover.

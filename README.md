@@ -40,7 +40,7 @@ npm run build     # production build
 
 ## Architecture and security
 
-See [docs/architecture.md](docs/architecture.md) for current boundaries and data flow, and [docs/implementation-roadmap.md](docs/implementation-roadmap.md) for project phases and blockers. The current page is static: it does not collect or persist user data, authenticate users, or call external services. Independent Pupafixa products must retain separate application, identity, data, and deployment boundaries.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md), [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), and [docs/CHATGPT_HANDOVER.md](docs/CHATGPT_HANDOVER.md), along with the [implementation roadmap](docs/implementation-roadmap.md). The site is static and has no form/API data flow, analytics or runtime application service. Independent Pupafixa products must retain separate application, identity, data, and deployment boundaries.
 
 ## Deployment
 
