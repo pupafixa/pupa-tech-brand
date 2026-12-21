@@ -5,7 +5,7 @@
 - Next.js App Router with React server components by default.
 - TypeScript strict mode.
 - Tailwind CSS through the PostCSS integration.
-- Motion for React is available for future purposeful interactions; use it only in client components that need motion.
+- Motion for React is available for future purposeful interactions; the current site uses CSS transitions only, with reduced-motion overrides.
 - Vitest is intended for unit tests; Playwright can be added when end-to-end journeys are implemented.
 
 ## Boundaries
@@ -14,7 +14,7 @@ The corporate site is a public brand and product directory. Independent products
 
 ## Current data flow
 
-The current foundation is static and has no database, form submission, authentication, or external service. No customer data is collected or persisted.
+The current site is static and has no database, form submission, authentication, analytics, or application API. No customer data is collected or persisted. The mobile navigation uses native HTML disclosure behavior.
 
 ## Security posture
 
@@ -22,6 +22,7 @@ The current foundation is static and has no database, form submission, authentic
 - `poweredByHeader` is disabled.
 - Environment files are ignored, with `.env.example` allowed for placeholders.
 - There are no secrets or privileged operations in the current foundation.
+- Product development states, product capabilities, case studies, contact details, and official brand assets are not asserted until verified.
 - Content Security Policy, rate limiting, monitoring, and form-specific controls should be selected when actual integrations and deployment constraints are known.
 
 ## Deployment

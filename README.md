@@ -1,6 +1,6 @@
 # Pupafixa Technologies
 
-Corporate website and product directory for Pupafixa Technologies. The current repository contains the technical foundation and a clearly identified preview page. It is not a finished or production-ready corporate platform; the official logo and approved company materials are not yet in the repository.
+Corporate website and product directory for Pupafixa Technologies. The homepage introduces the company, services, product directory and engineering approach. Product release details, case studies, contact information and some approved company materials are still being confirmed, so the site labels those areas clearly instead of making unsupported claims.
 
 ## Stack
 
@@ -9,6 +9,7 @@ Corporate website and product directory for Pupafixa Technologies. The current r
 - Tailwind CSS 4
 - Motion for React (reserved for purposeful client-side interactions)
 - Vitest for unit tests
+- Inter typography and a centralized temporary brand mark, ready to replace with the official logo
 
 ## Local setup
 
@@ -19,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000` for the local preview.
+Open `http://localhost:3000` for the local corporate site.
 
 ## Environment configuration
 

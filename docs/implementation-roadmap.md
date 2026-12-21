@@ -20,14 +20,16 @@
 
 The production build uses webpack because Turbopack attempted a local port bind that the execution sandbox denied. Next's CLI based TypeScript config reader also failed to parse valid compiler output, so the build uses Next's TypeScript API reader (`experimental.useTypeScriptCli: false`). Revisit these choices when the deployment build environment is established.
 
-## Phase 3 — Brand and user experience
+## Phase 3 — Brand and user experience (temporary implementation complete)
 
-- Integrate the supplied official logo without modifying it.
-- Establish reusable tokens, typography, responsive navigation, accessibility patterns, and reduced-motion behavior.
-- Requires logo assets; light/dark variants are useful if available.
+- Established cream, emerald-black, blue, Ibom green, and gold design tokens, Inter typography, responsive navigation, accessible section structure, visible focus, a skip link, and reduced-motion handling.
+- Centralized the temporary wordmark in `src/components/brand-mark.tsx`. It is clearly marked as a placeholder, not the official logo.
+- Replace the temporary mark when the official logo is supplied; keep that change within the brand component.
 
-## Phase 4 — Corporate pages
+## Phase 4 — Corporate pages (homepage foundation implemented)
 
+- Implemented homepage sections for About, Services, Products, Portfolio, Engineering, and a contact-information placeholder.
+- Product status and public details remain unconfirmed; case studies, contact details, AI & Automation, Security, Insights, and policy pages still need verified material and implementation.
 - Implement Home, About, Services, Products, Portfolio, Engineering, AI & Automation, Security, Insights, Contact, and policy pages.
 - Publish only verified company claims. Distinguish product concepts and development status clearly.
 
