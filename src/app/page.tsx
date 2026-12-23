@@ -14,12 +14,12 @@ export default function HomePage() {
           <div className="hero__content page-wrap">
             <p className="eyebrow"><span aria-hidden="true" />{site.descriptor}</p>
             <h1 id="hero-title">Make the hard<br /><span>things work.</span></h1>
-            <p className="hero__intro">We build AI-powered digital services that take on meaningful business work — connecting thoughtful software engineering, intelligent automation and measurable outcomes.</p>
+            <p className="hero__intro">We bring software engineering and practical product thinking to the work that matters to your business.</p>
             <div className="hero__actions">
               <MotionLink className="button button--dark" href="/services">Explore what we do <span aria-hidden="true">↘</span></MotionLink>
               <MotionLink className="text-link" href="/products">Meet our products <span aria-hidden="true">→</span></MotionLink>
             </div>
-            <p className="hero__note"><span aria-hidden="true" />Service-as-Software. Intelligent systems. Outcomes that move business forward.</p>
+            <p className="hero__note"><span aria-hidden="true" />Independent thinking. Useful technology. Progress you can build on.</p>
           </div>
           <div aria-hidden="true" className="hero-art">
             <div className="hero-art__orbit hero-art__orbit--outer" />
@@ -116,8 +116,8 @@ export default function HomePage() {
           <div className="page-wrap contact__inner">
             <p className="eyebrow"><span aria-hidden="true" />The next useful thing</p>
             <h2 id="contact-title">Have a meaningful<br />problem to solve<span>.</span></h2>
-            <p>Talk to Pupafixa Technologies about product engineering, software solutions and practical automation. Reach us directly on WhatsApp or email.</p>
-            <div className="hero__actions"><MotionLink className="button button--dark" href="/contact">Start a conversation <span aria-hidden="true">↗</span></MotionLink><a className="text-link" href="https://wa.me/2347031685508" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a></div>
+            <p>We’re shaping the next chapter of Pupafixa Technologies. Confirmed contact details will be published here when available.</p>
+            <span className="contact__pending"><i aria-hidden="true" />Contact information in preparation</span>
           </div>
         </section>
       </main>
