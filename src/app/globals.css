@@ -359,109 +359,112 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline
 }
 
 
-/* ── Pupafixa Nexus visual layer ─────────────────────────────────────── */
+/* Pupafixa vivid visual refinement — expressive, accessible, and responsive. */
 :root {
-  --nexus-blue: #2563eb;
-  --nexus-blue-soft: #dce7ff;
-  --nexus-glow: rgb(37 99 235 / 18%);
-  --nexus-surface: rgb(252 250 247 / 82%);
+  --vivid-blue: #2563eb;
+  --vivid-blue-deep: #173b9a;
+  --vivid-green: #008751;
+  --vivid-gold: #fcd34d;
+  --vivid-lilac: #e9eaff;
 }
-::selection { background: var(--nexus-blue); color: white; }
+::selection { background: var(--vivid-blue); color: #fff; }
+
 .site-header {
   position: sticky;
   top: 0;
-  background: rgb(252 250 247 / 88%);
-  border-bottom-color: rgb(1 22 13 / 9%);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background: rgb(252 250 247 / 92%);
+  border-bottom-color: rgb(1 22 13 / 10%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
-.brand-mark { gap: 10px; }
 .brand-mark__symbol {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid rgb(37 99 235 / 35%);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #6b94ff 0, #2563eb 42%, #123b9e 100%);
-  box-shadow: 0 5px 16px rgb(37 99 235 / 22%);
-  transform: none;
+  background: radial-gradient(circle at 34% 26%, #78a0ff 0, #2563eb 48%, #123b9e 100%);
+  box-shadow: 0 7px 20px rgb(37 99 235 / 24%);
 }
-.brand-mark__symbol span {
-  position: absolute;
-  display: block;
-  width: 19px;
-  height: 19px;
-  border: 1.5px solid rgb(255 255 255 / 88%);
-  border-radius: 50%;
-  background: transparent;
-}
-.brand-mark__symbol span:first-child { transform: translate(-4px, -2px); }
-.brand-mark__symbol span:nth-child(2) { width: 9px; height: 9px; border: 0; background: var(--gold); transform: translate(6px, 6px); }
-.brand-mark__symbol span:nth-child(3) { width: 27px; height: 27px; border-color: rgb(255 255 255 / 40%); }
-.brand-mark__name { letter-spacing: -.055em; }
-.brand-mark__label { letter-spacing: .095em; }
+.brand-mark__symbol span { border-radius: 50%; }
 .hero {
   min-height: 710px;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 78% 46%, rgb(37 99 235 / 10%), transparent 39%),
-    linear-gradient(118deg, #fcfaf7 0%, #f8f7f3 56%, #f0f3fb 100%);
+    radial-gradient(ellipse at 80% 42%, rgb(37 99 235 / 13%), transparent 36%),
+    radial-gradient(ellipse at 67% 85%, rgb(0 135 81 / 9%), transparent 34%),
+    linear-gradient(115deg, #fcfaf7 0%, #f8f7f2 54%, #eef2ff 100%);
 }
 .hero::before {
-  top: -12%; right: -7%; width: 66%; height: 130%;
-  background: radial-gradient(ellipse at 58% 43%, rgb(37 99 235 / 13%) 0, rgb(0 135 81 / 7%) 30%, transparent 70%);
-  filter: blur(8px);
+  top: -12%; right: -6%; width: 65%; height: 130%;
+  background: radial-gradient(ellipse at 58% 43%, rgb(37 99 235 / 17%) 0, rgb(0 135 81 / 8%) 32%, transparent 70%);
+  filter: blur(9px);
 }
 .hero h1 { max-width: 700px; }
 .hero h1 > span {
-  background: linear-gradient(100deg, #008751 0%, #2563eb 78%);
+  background: linear-gradient(100deg, #008751 0%, #2563eb 76%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.hero-art__orbit { border-color: rgb(37 99 235 / 24%); animation: nexus-orbit 34s linear infinite; }
-.hero-art__orbit--inner { border-color: rgb(0 135 81 / 28%); animation-direction: reverse; animation-duration: 26s; }
+.hero-art__orbit { border-color: rgb(37 99 235 / 27%); animation: vivid-orbit 36s linear infinite; }
+.hero-art__orbit--inner { border-color: rgb(0 135 81 / 30%); animation-direction: reverse; animation-duration: 27s; }
 .hero-art__core {
-  background: radial-gradient(circle at 35% 25%, #153b8c 0%, #071b43 58%, #01160d 100%);
-  box-shadow: 0 25px 70px rgb(37 99 235 / 22%), inset 0 0 30px rgb(255 255 255 / 7%);
+  background: radial-gradient(circle at 35% 25%, #1d4ed8 0%, #102b68 48%, #01160d 100%);
+  box-shadow: 0 26px 72px rgb(37 99 235 / 26%), inset 0 0 28px rgb(255 255 255 / 9%);
 }
 .hero-art__node {
-  border-color: rgb(37 99 235 / 16%);
-  border-radius: 10px;
-  background: rgb(252 250 247 / 82%);
+  border: 1px solid rgb(37 99 235 / 19%);
+  border-radius: 9px;
+  background: rgb(252 250 247 / 88%);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 34px rgb(1 22 13 / 8%);
-  animation: nexus-float 6s ease-in-out infinite;
+  box-shadow: 0 14px 36px rgb(1 22 13 / 9%);
+  animation: vivid-float 6s ease-in-out infinite;
 }
 .hero-art__node--two { animation-delay: -2s; }
 .hero-art__node--three { animation-delay: -4s; }
-.hero-art__spark--two { background: var(--nexus-blue); }
+.hero-art__spark--two { background: var(--vivid-blue); }
+
 .button { border-radius: 7px; }
-.button--dark, .nav-cta { background: linear-gradient(115deg, #01160d, #102d54); border-radius: 7px; box-shadow: 0 8px 22px rgb(1 22 13 / 12%); }
-.button--dark:hover, .nav-cta:hover { box-shadow: 0 12px 28px rgb(37 99 235 / 18%); }
+.button--dark, .nav-cta {
+  background: linear-gradient(112deg, #01160d 0%, #123b75 100%);
+  border-radius: 7px;
+  box-shadow: 0 9px 24px rgb(1 22 13 / 15%);
+}
+.button--dark:hover, .nav-cta:hover { box-shadow: 0 13px 30px rgb(37 99 235 / 24%); }
 .service-card, .content-card, .contact-panel {
   border-radius: 12px;
-  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
 }
 .service-card:hover, .content-card:hover {
-  transform: translateY(-5px);
-  border-color: rgb(37 99 235 / 30%);
-  box-shadow: 0 18px 45px rgb(1 22 13 / 7%);
+  transform: translateY(-4px);
+  border-color: rgb(37 99 235 / 36%);
+  box-shadow: 0 18px 44px rgb(1 22 13 / 8%);
 }
+.service-card__mark { border-color: rgb(0 135 81 / 25%); background: #edf8f1; }
+.service-card:nth-child(2n) .service-card__mark { color: var(--vivid-blue); background: #eef2ff; border-color: #d9e2ff; }
+.service-card:nth-child(3n) .service-card__mark { color: #9a6900; background: #fff7dc; border-color: #f4e3a8; }
+.products { background: linear-gradient(180deg, #fcfaf7 0%, #f4f6ff 100%); }
 .product-row { transition: background .2s ease, padding .2s ease; }
-.product-row:hover { background: linear-gradient(90deg, rgb(37 99 235 / 4%), transparent); }
+.product-row:hover { background: linear-gradient(90deg, rgb(37 99 235 / 6%), transparent); }
 .status-pill { border-radius: 999px; }
-.status-pill i { box-shadow: 0 0 0 4px rgb(0 135 81 / 10%); }
+.status-pill i { box-shadow: 0 0 0 4px rgb(0 135 81 / 11%); }
+.portfolio__visual {
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 72% 30%, rgb(37 99 235 / 42%), transparent 34%),
+    radial-gradient(circle at 20% 85%, rgb(0 135 81 / 28%), transparent 38%),
+    linear-gradient(135deg, #01160d, #102d54);
+}
+.contact {
+  background:
+    radial-gradient(ellipse at 90% 15%, rgb(37 99 235 / 15%), transparent 35%),
+    linear-gradient(110deg, #fcd34d 0%, #ffe9a0 100%);
+}
+.contact h2 > span { color: var(--vivid-blue-deep); }
 :where(a, button, input, textarea, summary):focus-visible {
-  outline: 3px solid var(--nexus-blue);
+  outline: 3px solid var(--vivid-blue);
   outline-offset: 4px;
 }
-@keyframes nexus-orbit { to { transform: rotate(335deg) scaleY(.72); } }
-@keyframes nexus-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes vivid-orbit { to { transform: rotate(335deg) scaleY(.72); } }
+@keyframes vivid-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (max-width: 640px) {
   .hero { min-height: 690px; }
   .hero-art__node { animation: none; }
