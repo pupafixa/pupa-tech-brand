@@ -502,3 +502,59 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline
   .brand-mark__label { letter-spacing: .07em; }
   .hero__edge span:last-child { max-width: 45%; text-align: right; }
 }
+
+
+/* Verified public contact channels */
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  padding: 0 0 25px;
+}
+.site-footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #435148;
+  font-size: 10px;
+  font-weight: 650;
+  transition: color .2s ease;
+}
+.site-footer__contact a:hover { color: var(--vivid-blue); }
+.contact-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 23px 0;
+}
+.contact-channels a {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #dfe4df;
+  background: var(--cream);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.contact-channels a:hover {
+  transform: translateY(-2px);
+  border-color: var(--vivid-blue);
+}
+.contact-channels a span {
+  color: var(--ibom-green-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.contact-channels a strong {
+  overflow-wrap: anywhere;
+  color: var(--emerald-black);
+  font-size: 12px;
+  font-weight: 650;
+}
+@media (max-width: 640px) {
+  .site-footer__contact { gap: 15px 19px; }
+  .contact-channels { grid-template-columns: 1fr; }
+}
