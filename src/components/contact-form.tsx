@@ -52,14 +52,14 @@ export function ContactForm() {
       message,
     ].join("\n");
     const destination = `${WHATSAPP_URL}?text=${encodeURIComponent(whatsappMessage)}`;
-    const opened = window.open(destination, "_blank", "noopener,noreferrer");
+    const opened = window.open(destination, "_blank");
 
     if (!opened) {
       setStatus("Your message is ready. Open WhatsApp using the direct contact link above, then paste your message.");
       return;
     }
 
-    form.reset();
+    opened.opener = null;\n    form.reset();
     setStatus("WhatsApp opened with your message prepared. Review it and press Send in WhatsApp to complete delivery.");
   }
 
