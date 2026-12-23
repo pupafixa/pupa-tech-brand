@@ -14,13 +14,13 @@ export default function SecurityPage() {
         <ContentCard eyebrow="Current website" title="A static corporate site.">
           <ul className="check-list">
             <li>No accounts, authentication, database or product data access.</li>
-            <li>No site form submission, analytics or customer data collection.</li>
+            <li>Contact enquiries are prepared in the visitor’s browser and handed to WhatsApp only after the visitor chooses to continue. The site does not store submissions.</li>
             <li>Product applications retain independent identity, data and deployment boundaries.</li>
             <li>Environment files are excluded from Git; `.env.example` is a placeholder only.</li>
           </ul>
         </ContentCard>
         <ContentCard eyebrow="Before deployment" title="Operational controls need an owner.">
-          <p>Hosting, monitoring, response procedures, backup arrangements and deployment controls have not been established in this repository.</p>
+          <p>Hosting-provider request logs, uptime monitoring, incident response, backup arrangements and deployment access controls still require operational verification and ownership.</p>
           <p>Headers and hosting controls should be reviewed against the chosen deployment environment before launch.</p>
         </ContentCard>
       </div>
