@@ -473,3 +473,32 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline
   .hero-art__orbit, .hero-art__node { animation: none !important; }
   .service-card, .content-card, .product-row, .button, .text-link span { transition: none !important; }
 }
+
+
+/* Official logo lockup and final responsive polish. */
+.brand-mark { gap: 11px; }
+.brand-mark__image {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border: 1px solid rgb(37 99 235 / 14%);
+  border-radius: 11px;
+  box-shadow: 0 6px 18px rgb(37 99 235 / 13%);
+}
+.brand-mark__name { letter-spacing: .015em; }
+.site-header { box-shadow: 0 5px 24px rgb(1 22 13 / 3%); }
+.hero__content { max-width: var(--page-width); }
+.hero__intro { color: #4d5d53; }
+.section-heading h2 { text-wrap: balance; }
+.page-hero h1 { text-wrap: balance; }
+.service-card:focus-within, .content-card:focus-within { border-color: var(--vivid-blue); }
+.nav-more[open] > div { border-radius: 10px; }
+.mobile-nav > nav { border-radius: 12px; }
+.contact-panel { box-shadow: 0 20px 60px rgb(1 22 13 / 5%); }
+@media (max-width: 640px) {
+  .brand-mark__image { width: 36px; height: 36px; border-radius: 9px; }
+  .brand-mark { gap: 9px; }
+  .brand-mark__label { letter-spacing: .07em; }
+  .hero__edge span:last-child { max-width: 45%; text-align: right; }
+}
