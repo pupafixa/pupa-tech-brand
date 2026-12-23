@@ -24,7 +24,7 @@ export default function ContactPage() {
             <span>Facebook</span><strong>Pupafixa Technologies Page</strong>
           </a>
         </div>
-        <p>The form below currently validates your message in the browser only; it does not send or store submissions. Please use WhatsApp or email for enquiries.</p>
+        <p>The form prepares your message in WhatsApp. Review the details there and press Send to deliver it. The website does not receive or store the message.</p>
         <ContactForm />
       </section>
     </PageShell>
