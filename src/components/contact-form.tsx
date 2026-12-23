@@ -59,7 +59,8 @@ export function ContactForm() {
       return;
     }
 
-    opened.opener = null;\n    form.reset();
+    opened.opener = null;
+    form.reset();
     setStatus("WhatsApp opened with your message prepared. Review it and press Send in WhatsApp to complete delivery.");
   }
 
