@@ -116,8 +116,8 @@ export default function HomePage() {
           <div className="page-wrap contact__inner">
             <p className="eyebrow"><span aria-hidden="true" />The next useful thing</p>
             <h2 id="contact-title">Have a meaningful<br />problem to solve<span>.</span></h2>
-            <p>We’re shaping the next chapter of Pupafixa Technologies. Confirmed contact details will be published here when available.</p>
-            <span className="contact__pending"><i aria-hidden="true" />Contact information in preparation</span>
+            <p>Talk to Pupafixa Technologies about product engineering, software solutions and practical automation. Reach us directly on WhatsApp or email.</p>
+            <div className="hero__actions"><MotionLink className="button button--dark" href="/contact">Start a conversation <span aria-hidden="true">↗</span></MotionLink><a className="text-link" href="https://wa.me/2347031685508" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a></div>
           </div>
         </section>
       </main>
