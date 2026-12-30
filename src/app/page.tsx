@@ -12,14 +12,14 @@ export default function HomePage() {
       <main id="main">
         <section aria-labelledby="hero-title" className="hero" id="top">
           <div className="hero__content page-wrap">
-            <p className="eyebrow"><span aria-hidden="true" />{site.descriptor}</p>
-            <h1 id="hero-title">Make the hard<br /><span>things work.</span></h1>
-            <p className="hero__intro">We bring software engineering and practical product thinking to the work that matters to your business.</p>
+            <p className="eyebrow"><span aria-hidden="true" />{site.positioning}</p>
+            <h1 id="hero-title">Solve real<br /><span>problems.</span></h1>
+            <p className="hero__intro">{site.philosophy}</p>
             <div className="hero__actions">
               <MotionLink className="button button--dark" href="/services">Explore what we do <span aria-hidden="true">↘</span></MotionLink>
-              <MotionLink className="text-link" href="/products">Meet our products <span aria-hidden="true">→</span></MotionLink>
+              <MotionLink className="text-link" href="/contact">Start a conversation <span aria-hidden="true">→</span></MotionLink>
             </div>
-            <p className="hero__note"><span aria-hidden="true" />Independent thinking. Useful technology. Progress you can build on.</p>
+            <p className="hero__note"><span aria-hidden="true" />Truth. Excellence. Accountability. Trust.</p>
           </div>
           <div aria-hidden="true" className="hero-art">
             <div className="hero-art__orbit hero-art__orbit--outer" />
@@ -38,10 +38,10 @@ export default function HomePage() {
           <div className="page-wrap about__grid">
             <div className="about__stamp" aria-hidden="true"><span>PF</span><i>Technology<br />with purpose</i></div>
             <div>
-              <SectionHeading id="about-title" eyebrow="A little about us" title="Built around the work that matters." />
-              <p className="body-copy">{site.name} is a technology company focused on digital products and software solutions for practical business problems. We bring engineering, product thinking and emerging technology together to make useful things possible.</p>
-              <p className="body-copy body-copy--muted">We believe the best technology earns its place: it should make a process clearer, a service more useful or a business better equipped for what comes next.</p>
-              <a className="text-link text-link--green" href="#engineering">How we think about engineering <span aria-hidden="true">→</span></a>
+              <SectionHeading id="about-title" eyebrow="A little about us" title="Built on integrity. Focused on outcomes." />
+              <p className="body-copy">{site.name} brings software engineering and practical product thinking to real business problems. We believe technology should solve meaningful challenges, protect the people who use it and deliver outcomes that can be understood and measured.</p>
+              <p className="body-copy body-copy--muted">Our work is guided by truth, excellence, accountability and trust. We communicate clearly about what is available, what is in development and what still needs to be proven.</p>
+              <a className="text-link text-link--green" href="/about">Discover what guides us <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
@@ -116,8 +116,8 @@ export default function HomePage() {
           <div className="page-wrap contact__inner">
             <p className="eyebrow"><span aria-hidden="true" />The next useful thing</p>
             <h2 id="contact-title">Have a meaningful<br />problem to solve<span>.</span></h2>
-            <p>We’re shaping the next chapter of Pupafixa Technologies. Confirmed contact details will be published here when available.</p>
-            <span className="contact__pending"><i aria-hidden="true" />Contact information in preparation</span>
+            <p>Tell us what you are trying to achieve. You can contact Pupafixa directly by WhatsApp, email or Facebook.</p>
+            <MotionLink className="button button--dark" href="/contact">Contact Pupafixa <span aria-hidden="true">↗</span></MotionLink>
           </div>
         </section>
       </main>

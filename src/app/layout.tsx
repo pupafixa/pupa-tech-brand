@@ -7,10 +7,10 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 export const metadata: Metadata = {
   title: "Pupafixa Technologies | Digital Product Solutions",
   description:
-    "Pupafixa Technologies brings software engineering and practical product thinking to meaningful business problems.",
+    "Pupafixa Technologies builds technology people can trust, solving real problems, protecting people and delivering measurable outcomes.",
   openGraph: {
     title: "Pupafixa Technologies | Digital Product Solutions",
-    description: "Software engineering and practical product thinking for meaningful business problems.",
+    description: "Building technology people can trust. Solving real problems and delivering measurable outcomes.",
     siteName: "Pupafixa Technologies",
     locale: "en_NG",
     type: "website",
