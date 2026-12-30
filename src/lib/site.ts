@@ -1,9 +1,30 @@
 export const site = {
   name: "Pupafixa Technologies",
   descriptor: "Digital Product Solutions",
-  positioning: "Service-as-Software — building outcomes, not just tools.",
+  positioning: "Building technology people can trust.",
+  philosophy:
+    "We don't build technology to impress people. We build technology to solve real problems, protect people and deliver measurable outcomes.",
   registrationNotice: "Pupafixa Technologies is not currently registered with Nigeria's Corporate Affairs Commission (CAC).",
 } as const;
+
+export const values = [
+  {
+    title: "Truth",
+    description: "Communicate honestly. Make claims that can be verified, and be clear about what is ready, what is planned and what is still being tested.",
+  },
+  {
+    title: "Excellence",
+    description: "Bring care and competence to the work. Build, test and improve for dependable experiences rather than appearances alone.",
+  },
+  {
+    title: "Accountability",
+    description: "Own decisions and outcomes. Explain trade-offs, correct mistakes and take responsibility for the quality of the work.",
+  },
+  {
+    title: "Trust",
+    description: "Respect people, protect their interests and handle information responsibly. Earn confidence through consistent actions.",
+  },
+] as const;
 
 export const services = [
   {
